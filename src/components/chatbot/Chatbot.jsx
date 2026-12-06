@@ -51,7 +51,7 @@ const Chatbot = () => {
 
         try {
             const response = await axios.post(
-                "https://portfolio-backend-ge1d.onrender.com/api/chat",
+                "http://localhost:5000/api/chat",
                 {
                     message: userMessage,
                 }

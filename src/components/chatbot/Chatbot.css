@@ -157,7 +157,9 @@
 .chatbot-messages {
     position: relative;
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 1rem 1rem 1.35rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(176, 145, 255, .3) transparent;
@@ -175,6 +177,7 @@
     display: flex;
     align-items: flex-end;
     gap: .48rem;
+    min-width: 0;
     margin: .7rem 0;
     animation: message-in .35s cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -190,8 +193,11 @@
     font-size: .72rem;
 }
 
+/* Message bubbles */
 .message-bubble {
-    max-width: 82%;
+    flex: 0 1 auto;
+    max-width: 85%;
+    min-width: 0;
     padding: .72rem .85rem;
     border: 1px solid rgba(255, 255, 255, .07);
     border-radius: .9rem .9rem .9rem .22rem;
@@ -199,13 +205,82 @@
     background: rgba(255, 255, 255, .055);
     font-size: .75rem;
     line-height: 1.55;
+    box-sizing: border-box;
+
+    /* Prevent long text from overflowing */
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
+/* Assistant message bubble */
+.chatbot-message:not(.user) .message-bubble {
+    max-width: calc(100% - 2.1rem);
+}
+
+/* User message bubble */
 .user .message-bubble {
     border-color: rgba(190, 164, 255, .25);
     border-radius: .9rem .9rem .22rem .9rem;
     color: #fff;
     background: linear-gradient(135deg, #8051e8, #a768e9);
+}
+
+/* Links inside messages */
+.message-bubble a {
+    color: #91dfff;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+/* Markdown formatting support */
+.message-bubble p {
+    margin: 0 0 .5rem;
+}
+
+.message-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.message-bubble ul,
+.message-bubble ol {
+    padding-left: 1.2rem;
+    margin: .4rem 0;
+}
+
+.message-bubble li {
+    margin: .2rem 0;
+}
+
+.message-bubble pre,
+.message-bubble code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.message-bubble pre {
+    overflow-x: auto;
+    padding: .6rem;
+    border-radius: .5rem;
+    background: rgba(0, 0, 0, .25);
+}
+
+.message-bubble pre code {
+    white-space: pre-wrap;
+}
+
+.message-bubble strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.message-bubble h1,
+.message-bubble h2,
+.message-bubble h3 {
+    margin: .5rem 0;
+    color: #fff;
+    font-size: .85rem;
 }
 
 .chatbot-suggestions {
@@ -266,11 +341,11 @@
 }
 
 .typing-bubble i:nth-child(2) {
-    animation-delay: .15s
+    animation-delay: .15s;
 }
 
 .typing-bubble i:nth-child(3) {
-    animation-delay: .3s
+    animation-delay: .3s;
 }
 
 .chatbot-composer {
@@ -398,6 +473,7 @@
     display: none;
 }
 
+/* Animations */
 @keyframes message-in {
     from {
         opacity: 0;
@@ -438,37 +514,39 @@
     }
 }
 
-@media(max-width:480px) {
+/* Mobile responsive */
+@media (max-width: 480px) {
     .portfolio-chatbot {
         right: 1rem;
-        bottom: 1rem
+        bottom: 1rem;
     }
 
     .chatbot-panel-wrap {
         bottom: 4.3rem;
-        height: min(38rem, calc(100vh - 6.3rem))
+        height: min(38rem, calc(100vh - 6.3rem));
     }
 
     .chatbot-panel {
-        border-radius: 1.25rem
+        border-radius: 1.25rem;
     }
 
     .launcher-label {
-        display: none
+        display: none;
     }
 
     .chatbot-launcher {
         padding: .42rem;
-        border-radius: 50%
+        border-radius: 50%;
     }
 
     .launcher-icon {
         width: 2.45rem;
-        height: 2.45rem
+        height: 2.45rem;
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
 
     .chatbot-panel-wrap,
     .chatbot-message,
@@ -476,6 +554,6 @@
     .typing-bubble i,
     .launcher-ripple {
         animation: none;
-        transition: none
+        transition: none;
     }
 }
